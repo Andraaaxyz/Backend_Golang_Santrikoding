@@ -10,7 +10,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"golang.org/x/crypto/bcrypt"
 )
-
+ 
 func Login(c *gin.Context) {
 
 	// Inisialisasi struct untuk menampung data dari request
