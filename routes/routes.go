@@ -1,7 +1,8 @@
 package routes
 
 import (
-	"santrikoding/backend-api/controllers"
+	"santrikoding/backend-api/controllers" //import controller
+	"santrikoding/backend-api/middlewares" //import middleware
 
 	"github.com/gin-gonic/gin"
 )
@@ -16,6 +17,9 @@ func SetupRouter() *gin.Engine {
 
 	//route login
 	router.POST("/api/login", controllers.Login)
+
+	//route user 
+	router.GET("/api/users", middlewares.AuthMiddleware(), controllers.FindUsers)
 
 	return router
 }
