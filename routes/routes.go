@@ -18,8 +18,11 @@ func SetupRouter() *gin.Engine {
 	//route login
 	router.POST("/api/login", controllers.Login)
 
-	//route user 
+	//route user get
 	router.GET("/api/users", middlewares.AuthMiddleware(), controllers.FindUsers)
+
+	//route user create
+	router.POST("/api/users", middlewares.AuthMiddleware(), controllers.CreateUser)
 
 	return router
 }
